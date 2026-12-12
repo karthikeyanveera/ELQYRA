@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: #F7FAFA;
+    color: #12171A;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F7FAFA;
+    background-image:
+      radial-gradient(at 10% 12%, rgba(0, 200, 158, 0.14) 0px, transparent 48%),
+      radial-gradient(at 90% 16%, rgba(0, 139, 116, 0.09) 0px, transparent 50%),
+      radial-gradient(at 82% 84%, rgba(2, 132, 199, 0.07) 0px, transparent 48%),
+      radial-gradient(at 16% 86%, rgba(0, 200, 158, 0.10) 0px, transparent 52%);
+    background-attachment: scroll;
+  }
+
+  @media (min-width: 769px) {
+    body {
+      background-attachment: fixed;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Manrope', sans-serif;
+    color: #12171A;
+  }
+}
+
+@layer components {
+  .elqyra-card {
+    @apply bg-surface border border-[#DCE8E6] rounded-2xl shadow-card transition-[transform,box-shadow,border-color] duration-[260ms];
+  }
+
+  .elqyra-card-hover {
+    @apply transition-[transform,box-shadow,border-color] duration-[260ms] ease-out hover:-translate-y-1 hover:border-[#008B74]/45 hover:shadow-[0_18px_40px_-14px_rgba(3,46,38,0.12)];
+  }
+
+  .elqyra-app-bg {
+    background-color: #F7FAFA;
+    background-image:
+      radial-gradient(at 10% 12%, rgba(0, 200, 158, 0.14) 0px, transparent 48%),
+      radial-gradient(at 90% 16%, rgba(0, 139, 116, 0.09) 0px, transparent 50%),
+      radial-gradient(at 82% 84%, rgba(2, 132, 199, 0.07) 0px, transparent 48%),
+      radial-gradient(at 16% 86%, rgba(0, 200, 158, 0.10) 0px, transparent 52%);
+    background-attachment: scroll;
+  }
+
+  @media (min-width: 769px) {
+    .elqyra-app-bg {
+      background-attachment: fixed;
+    }
+  }
+
+  .elqyra-hero-spread {
+    background-color: transparent;
+    background-image:
+      radial-gradient(circle at 20% 28%, rgba(0, 200, 158, 0.18) 0px, transparent 52%),
+      radial-gradient(circle at 78% 24%, rgba(0, 139, 116, 0.12) 0px, transparent 50%),
+      radial-gradient(circle at 86% 78%, rgba(224, 242, 254, 0.65) 0px, transparent 46%),
+      radial-gradient(circle at 46% 92%, rgba(239, 249, 247, 0.72) 0px, transparent 54%);
+  }
+
+  .elqyra-section-spread {
+    background-color: transparent;
+    background-image:
+      radial-gradient(ellipse 78% 68% at 50% 45%, rgba(0, 200, 158, 0.10) 0px, rgba(239, 249, 247, 0.55) 54%, transparent 82%);
+  }
+
+  .elqyra-aurora-bg {
+    background-color: transparent;
+    background-image:
+      radial-gradient(at 14% 18%, rgba(0, 200, 158, 0.14) 0px, transparent 52%),
+      radial-gradient(at 84% 16%, rgba(224, 242, 254, 0.72) 0px, transparent 48%),
+      radial-gradient(at 72% 86%, rgba(254, 243, 199, 0.32) 0px, transparent 46%),
+      radial-gradient(at 22% 82%, rgba(238, 242, 255, 0.45) 0px, transparent 50%);
+  }
+
+  .elqyra-grid-pattern {
+    background-image: radial-gradient(rgba(0, 139, 116, 0.06) 1.25px, transparent 1.25px);
+    background-size: 24px 24px;
+  }
+
+  .elqyra-btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#008B74] to-[#009E84] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-[#007360] hover:to-[#008B74] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#008B74] focus:ring-offset-2 active:translate-y-0;
+  }
+
+  .elqyra-btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#DCE8E6] bg-white px-5 py-3 text-sm font-semibold text-[#032E26] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#008B74] hover:bg-[#EFF9F7] focus:outline-none focus:ring-2 focus:ring-[#008B74] focus:ring-offset-2 active:translate-y-0;
+  }
+
+  .elqyra-input {
+    @apply min-h-[44px] w-full rounded-xl border border-[#DCE8E6] bg-white px-4 py-2.5 text-sm text-[#12171A] placeholder:text-[#4A585D]/65 transition-all duration-200 focus:border-[#008B74] focus:outline-none focus:ring-4 focus:ring-[#00C89E]/15;
+  }
+
+  .elqyra-label {
+    @apply mb-1.5 block text-sm font-medium text-[#12171A];
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bgGradientDrift {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(16px, -10px, 0px) scale(1.03);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 6.5s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-bg-drift {
+  animation: bgGradientDrift 22s ease-in-out infinite;
+}
+
+@media (hover: none) {
+  .tilt-card-surface {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-fade-in,
+  .animate-bg-drift {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .tilt-card-surface {
+    transform: none !important;
+    transition: none !important;
+  }
+}
