@@ -142,7 +142,7 @@ test.describe('ELQYRA TECHNOLOGIES Full-Stack E2E Verification', () => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1').first()).toContainText('Transparent Project Packages');
     await page.getByRole('button', { name: /Priority Fast-Track/i }).click();
-    await expect(page.getByText(/50% Project Kickoff/i)).toBeVisible();
+    await expect(page.getByText('50% Project Kickoff', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: /Lock Estimate & Request Proposal/i }).click();
     await expect(page).toHaveURL(/\/contact$/);
 
@@ -165,7 +165,7 @@ test.describe('ELQYRA TECHNOLOGIES Full-Stack E2E Verification', () => {
     await page.fill('#contact-phone', '+91 85318 03653');
     await page.getByRole('button', { name: /Save & Submit Proposal/i }).click();
 
-    await expect(page.getByText('Proposal Inquiry Saved')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Proposal Inquiry Saved' })).toBeVisible();
     await expect(page.getByText('ELQ-INQ-9042').first()).toBeVisible();
   });
 });
