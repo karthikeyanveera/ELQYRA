@@ -1,0 +1,25 @@
+
+{
+  "name": "elqyra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ELQYRA - Enterprise AI-Powered Multi-College Academic, Learning, Assessment & Career Development Platform",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:db": "npm --workspace=apps/api run dev:db",
+    "dev:api": "npm --workspace=apps/api run dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=packages/shared run build && npm --workspace=apps/api run build && npm --workspace=apps/web run build",
+    "test": "npm --workspace=apps/api run test",
+    "db:generate": "npm --workspace=apps/api run db:generate",
+    "db:push": "npm --workspace=apps/api run db:push",
+    "db:seed": "npm --workspace=apps/api run db:seed"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
